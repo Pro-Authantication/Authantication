@@ -1,35 +1,46 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
 model User {
- id String @id @default(cuid())
- name String
- email String @unique
- passwordHash String
- emailVerifiedAt DateTime?
- createdAt DateTime @default(now())
- updatedAt DateTime @updatedAt
- challenges OtpChallenge[]
- sessions Session[]
+  id              String        @id @default(cuid())
+  name            String
+  email           String        @unique
+  passwordHash    String
+  emailVerifiedAt DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  challenges      OtpChallenge[]
+  sessions        Session[]
 }
+
 model OtpChallenge {
- id String @id @default(cuid())
- userId String
- purpose String
- codeHash String
- expiresAt DateTime
- attempts Int @default(0)
- consumedAt DateTime?
- createdAt DateTime @default(now())
- user User @relation(fields:[userId],references:[id],onDelete:Cascade)
- @@index([userId,purpose,createdAt])
- @@index([expiresAt])
+  id         String   @id @default(cuid())
+  userId     String
+  purpose    String
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int      @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, createdAt])
+  @@index([expiresAt])
 }
+
 model Session {
- id String @id @default(cuid())
- tokenHash String @unique
- userId String
- expiresAt DateTime
- createdAt DateTime @default(now())
- user User @relation(fields:[userId],references:[id],onDelete:Cascade)
- @@index([userId,expiresAt])
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
 }
