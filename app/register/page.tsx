@@ -7,8 +7,8 @@ import {createClient} from "@/lib/supabase/client";
 import PasswordField from "@/app/components/PasswordField";
 import GoogleSignInButton from "@/app/components/GoogleSignInButton";
 
-const PASSWORD_PATTERN="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\\s]).{12,72}";
-const PASSWORD_RULES=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{12,72}$/;
+const PASSWORD_PATTERN="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\\s]).{8,72}";
+const PASSWORD_RULES=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{8,72}$/;
 
 export default function RegisterPage(){
   const[name,setName]=useState("");
@@ -21,7 +21,7 @@ export default function RegisterPage(){
   async function submit(event:React.FormEvent<HTMLFormElement>){
     event.preventDefault();setBusy(true);setError("");
     if(!PASSWORD_RULES.test(password)){
-      setError("Password must be 12–72 characters and include an uppercase letter, lowercase letter, number and special character.");
+      setError("Password must be 8–72 characters and include an uppercase letter, lowercase letter, number and special character.");
       setBusy(false);return;
     }
     try{
@@ -71,10 +71,10 @@ export default function RegisterPage(){
             onChange={setPassword}
             autoComplete="new-password"
             placeholder="Create a strong password"
-            minLength={12}
+            minLength={8}
             maxLength={72}
             pattern={PASSWORD_PATTERN}
-            hint="12–72 characters, with at least 1 uppercase, 1 lowercase, 1 number and 1 special character."
+            hint="8–72 characters, with at least 1 uppercase, 1 lowercase, 1 number and 1 special character."
           />
           {error&&<div className="notice error" role="alert">{error}</div>}
           <button className="primary" disabled={busy}>{busy?"Creating account…":"Create account"}</button>
