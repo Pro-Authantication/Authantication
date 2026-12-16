@@ -29,10 +29,7 @@ export default function RegisterPage(){
       const{data,error:authError}=await supabase.auth.signUp({
         email:email.trim().toLowerCase(),
         password,
-        options:{
-          data:{full_name:name.trim()},
-          emailRedirectTo:window.location.origin+"/auth/confirm?next=/dashboard"
-        }
+        options:{data:{full_name:name.trim()}}
       });
       if(authError)throw authError;
       if(data.session&&data.user){
