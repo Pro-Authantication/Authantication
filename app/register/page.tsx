@@ -8,7 +8,7 @@ import PasswordField from "@/app/components/PasswordField";
 import GoogleSignInButton from "@/app/components/GoogleSignInButton";
 
 const PASSWORD_PATTERN="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\\s]).{12,72}";
-const PASSWORD_RULES=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\\s]).{12,72}$/;
+const PASSWORD_RULES=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{12,72}$/;
 
 export default function RegisterPage(){
   const[name,setName]=useState("");
