@@ -3,23 +3,22 @@
 import {useState} from "react";
 import {createClient} from "@/lib/supabase/client";
 
-export default function GoogleSignInButton({nextPath="/dashboard"}:{nextPath?:string}){
+export default function GoogleSignInButton(){
   const[busy,setBusy]=useState(false);
   const[error,setError]=useState("");
 
   async function signIn(){
     setBusy(true);setError("");
     try{
-      const safeNext=nextPath.startsWith("/")&&!nextPath.startsWith("//")?nextPath:"/dashboard";
+      const params=new URLSearchParams(window.location.search);
+      const requestedNext=params.get("next")||"/dashboard";
+      const safeNext=requestedNext.startsWith("/")&&!requestedNext.startsWith("//")?requestedNext:"/dashboard";
       const redirectTo=new URL("/auth/callback",window.location.origin);
       redirectTo.searchParams.set("next",safeNext);
       const supabase=createClient();
       const{error:oauthError}=await supabase.auth.signInWithOAuth({
         provider:"google",
-        options:{
-          redirectTo:redirectTo.toString(),
-          queryParams:{prompt:"select_account"}
-        }
+        options:{redirectTo:redirectTo.toString(),queryParams:{prompt:"select_account"}}
       });
       if(oauthError)throw oauthError;
     }catch(err){
