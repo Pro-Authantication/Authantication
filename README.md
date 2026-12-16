@@ -36,7 +36,7 @@ The registration UI uses Supabase Auth signUp and verifyOtp with the signup OTP 
 3. Add the Codespaces preview URL to Authentication > URL Configuration redirect allow-list if you use the email confirmation link fallback.
 4. Configure an SMTP sender / Send Email Hook when external test recipients need to receive messages.
 
-Important email delivery limitation: Supabase's built-in sender is for development and restricts delivery to pre-authorized team addresses. New free-tier projects created on/after 3 June 2026 cannot customize templates while using the built-in sender. A custom email sender is needed for an editable OTP template and external recipients. Provider free tiers have their own quotas and anti-abuse limits; do not assume unlimited free email.
+Important email delivery limitation: Supabase's built-in sender is for development and restricts delivery to pre-authorized team addresses. Use it for testing with approved team addresses; configure custom SMTP before sending authentication email to ordinary external users. Provider free tiers have quotas and anti-abuse limits; do not assume unlimited free email.
 
 
 ## Numeric email OTP setup
