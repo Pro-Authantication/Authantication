@@ -63,10 +63,10 @@ Supabase's built-in sender only sends to pre-authorized addresses belonging to t
 
 ## Password requirements
 
-The registration and reset forms validate 12–72 characters, including at least one uppercase letter, one lowercase letter, one number and one special character. The password fields have accessible show/hide controls.
+The registration and reset forms validate 8–72 characters, including at least one uppercase letter, one lowercase letter, one number and one special character. The password fields have accessible show/hide controls.
 
 Also enforce this policy server-side in Supabase Dashboard → Authentication → Providers → Email / Password security:
-- Minimum password length: 12.
+- Minimum password length: 8.
 - Require uppercase, lowercase, digits and symbols.
 
 Client-side validation alone can be bypassed by direct API requests. Existing users can still sign in with their existing password; stronger rules apply when creating or changing a password.
