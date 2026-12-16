@@ -6,8 +6,8 @@ import {useRouter} from "next/navigation";
 import {createClient} from "@/lib/supabase/client";
 import PasswordField from "@/app/components/PasswordField";
 
-const PASSWORD_PATTERN="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\\s]).{12,72}";
-const PASSWORD_RULES=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{12,72}$/;
+const PASSWORD_PATTERN="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\\s]).{8,72}";
+const PASSWORD_RULES=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{8,72}$/;
 
 export default function ResetPasswordPage(){
   const[password,setPassword]=useState("");
@@ -20,7 +20,7 @@ export default function ResetPasswordPage(){
   async function submit(event:React.FormEvent<HTMLFormElement>){
     event.preventDefault();setError("");
     if(!PASSWORD_RULES.test(password)){
-      setError("Password must be 12–72 characters and include an uppercase letter, lowercase letter, number and special character.");return;
+      setError("Password must be 8–72 characters and include an uppercase letter, lowercase letter, number and special character.");return;
     }
     if(password!==confirm){setError("Passwords do not match.");return;}
     setBusy(true);
@@ -44,10 +44,10 @@ export default function ResetPasswordPage(){
     <section className="form-panel">
       <div className="auth-card">
         <div className="eyebrow">Password reset</div><h2>Set new password</h2>
-        <p className="subcopy">Password must be 12–72 characters and include uppercase, lowercase, a number and a special character.</p>
+        <p className="subcopy">Password must be 8–72 characters and include uppercase, lowercase, a number and a special character.</p>
         <form onSubmit={submit}>
-          <PasswordField label="New password" id="reset-password" value={password} onChange={setPassword} autoComplete="new-password" minLength={12} maxLength={72} pattern={PASSWORD_PATTERN} hint="At least 1 uppercase, 1 lowercase, 1 number and 1 special character."/>
-          <PasswordField label="Confirm new password" id="confirm-reset-password" value={confirm} onChange={setConfirm} autoComplete="new-password" minLength={12} maxLength={72} pattern={PASSWORD_PATTERN}/>
+          <PasswordField label="New password" id="reset-password" value={password} onChange={setPassword} autoComplete="new-password" minLength={8} maxLength={72} pattern={PASSWORD_PATTERN} hint="At least 1 uppercase, 1 lowercase, 1 number and 1 special character."/>
+          <PasswordField label="Confirm new password" id="confirm-reset-password" value={confirm} onChange={setConfirm} autoComplete="new-password" minLength={8} maxLength={72} pattern={PASSWORD_PATTERN}/>
           {error&&<div className="notice error" role="alert">{error}</div>}
           {success&&<div className="notice" role="status">Password updated. Redirecting to your account…</div>}
           <button className="primary" disabled={busy||success}>{busy?"Updating…":"Update password"}</button>
