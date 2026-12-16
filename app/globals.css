@@ -61,3 +61,21 @@ a{color:var(--brand)}
 .legal-shell h2{font-size:20px;margin:30px 0 8px}
 .legal-shell p{color:#475569}
 @media(max-width:800px){.auth-shell{grid-template-columns:1fr}.brand-panel{min-height:260px;padding:28px}.brand-copy h1{font-size:36px;letter-spacing:-1.2px}.brand-copy p{font-size:14px}.brand-foot{display:none}.form-panel{padding:38px 22px;align-items:flex-start}.dashboard-grid{grid-template-columns:1fr}.dashboard-content{padding-top:36px}.dashboard-header{height:66px}.dashboard-links{flex-wrap:wrap}.grant-row{align-items:flex-start;flex-direction:column}.legal-shell h1{font-size:34px}}
+
+
+/* Authentication controls */
+.password-control{position:relative;display:flex;align-items:center}
+.field .password-control input{width:100%;padding-right:54px}
+.password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#64748b;cursor:pointer}
+.password-toggle:hover{background:#f1f5f9;color:#272a67}
+.password-toggle:focus-visible,.google-signin:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+.password-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.password-hint{display:block;color:var(--muted);font-size:11px;line-height:1.55;margin:7px 2px 0}
+.auth-divider{display:flex;align-items:center;gap:14px;color:#94a3b8;font-size:12px;margin:22px 0}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}
+.google-signin-wrap{width:100%}
+.google-signin{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #d7dce5;border-radius:11px;background:white;color:#1f2937;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.google-signin:hover{background:#f8fafc;border-color:#aeb8c8}
+.google-signin:disabled{opacity:.65;cursor:wait}
+.google-signin svg{width:19px;height:19px;flex:none}
+.google-signin-wrap .notice{margin-top:12px}
