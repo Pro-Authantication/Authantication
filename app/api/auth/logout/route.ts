@@ -1,0 +1,2 @@
+import {NextRequest,NextResponse} from "next/server";import {prisma} from "@/lib/prisma";import {hashToken} from "@/lib/security";
+export async function POST(req:NextRequest){const token=req.cookies.get("auth_session")?.value;if(token)await prisma.session.deleteMany({where:{tokenHash:hashToken(token)}});const res=NextResponse.json({ok:true});res.cookies.set("auth_session","",{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"lax",path:"/",maxAge:0});return res;}
